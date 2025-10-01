@@ -205,21 +205,24 @@ export function Header() {
           </NavigationMenuList>
         </NavigationMenu>
 
-        {/* Search */}
-        <div className="flex flex-1 justify-center px-4">
-          <div className="relative w-full max-w-sm">
-            <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+        {/* Search - Hidden on mobile, visible from lg */}
+        <div className="hidden flex-1 justify-center px-4 lg:flex">
+          <div className="relative w-full max-w-sm" role="search">
+            <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" aria-hidden="true" />
             <Input
               placeholder="Tìm kiếm AI agents..."
               className="pl-8 transition-all focus-visible:ring-2 focus-visible:ring-primary/20"
+              aria-label="Tìm kiếm AI agents"
             />
           </div>
         </div>
 
         {/* Right side actions */}
-        <div className="flex items-center space-x-2">
-          <LanguageSwitcher />
-          <ThemeToggle />
+        <div className="flex flex-1 items-center justify-end space-x-2 lg:flex-none">
+          <div className="hidden items-center space-x-2 lg:flex">
+            <LanguageSwitcher />
+            <ThemeToggle />
+          </div>
 
           <div className="hidden items-center space-x-2 md:flex">
             <Button variant="ghost" size="sm" className="transition-colors">
@@ -233,24 +236,38 @@ export function Header() {
           {/* Mobile menu */}
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="sm" className="lg:hidden">
+              <Button variant="ghost" size="icon" className="lg:hidden">
                 <Menu className="h-5 w-5" />
                 <span className="sr-only">Mở menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-              <SheetHeader>
+            <SheetContent side="right" className="w-[300px] overflow-y-auto sm:w-[400px]">
+              <SheetHeader className="mb-6">
                 <SheetTitle>Menu</SheetTitle>
               </SheetHeader>
-              <div className="mt-4 flex flex-col space-y-4">
-                <div className="space-y-2">
-                  <h4 className="px-2 text-sm font-medium text-muted-foreground">Duyệt Agents</h4>
+
+              <div className="flex flex-col space-y-6">
+                {/* Search box - Mobile */}
+                <div className="space-y-2" role="search">
+                  <div className="relative">
+                    <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" aria-hidden="true" />
+                    <Input
+                      placeholder="Tìm kiếm AI agents..."
+                      className="pl-9 transition-all focus-visible:ring-2 focus-visible:ring-primary/20"
+                      aria-label="Tìm kiếm AI agents"
+                    />
+                  </div>
+                </div>
+
+                {/* Browse Agents Section */}
+                <div className="space-y-3 border-t pt-4">
+                  <h4 className="px-2 text-sm font-semibold text-muted-foreground">Duyệt Agents</h4>
                   <div className="space-y-1">
                     {browseItems.map((item) => (
                       <Link
                         key={item.title}
                         href={item.href}
-                        className="block rounded-md px-2 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+                        className="block rounded-md px-3 py-2.5 text-sm transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none"
                         onClick={() => setIsOpen(false)}
                       >
                         {item.title}
@@ -259,14 +276,15 @@ export function Header() {
                   </div>
                 </div>
 
-                <div className="space-y-2">
-                  <h4 className="px-2 text-sm font-medium text-muted-foreground">Hệ sinh thái</h4>
+                {/* Ecosystem Section */}
+                <div className="space-y-3 border-t pt-4">
+                  <h4 className="px-2 text-sm font-semibold text-muted-foreground">Hệ sinh thái</h4>
                   <div className="space-y-1">
                     {ecosystemItems.map((item) => (
                       <Link
                         key={item.title}
                         href={item.href}
-                        className="block rounded-md px-2 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+                        className="block rounded-md px-3 py-2.5 text-sm transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none"
                         onClick={() => setIsOpen(false)}
                       >
                         {item.title}
@@ -275,28 +293,43 @@ export function Header() {
                   </div>
                 </div>
 
+                {/* Other Links */}
                 <div className="space-y-1 border-t pt-4">
                   <Link
                     href="/pricing"
-                    className="block rounded-md px-2 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+                    className="block rounded-md px-3 py-2.5 text-sm transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none"
                     onClick={() => setIsOpen(false)}
                   >
                     Bảng giá
                   </Link>
                   <Link
                     href="/enterprise"
-                    className="block rounded-md px-2 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+                    className="block rounded-md px-3 py-2.5 text-sm transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none"
                     onClick={() => setIsOpen(false)}
                   >
                     Doanh nghiệp
                   </Link>
                 </div>
 
+                {/* Settings Section - Language & Theme */}
+                <div className="space-y-3 border-t pt-4">
+                  <h4 className="px-2 text-sm font-semibold text-muted-foreground">Cài đặt</h4>
+                  <div className="flex items-center justify-between px-3">
+                    <span className="text-sm">Ngôn ngữ</span>
+                    <LanguageSwitcher />
+                  </div>
+                  <div className="flex items-center justify-between px-3">
+                    <span className="text-sm">Giao diện</span>
+                    <ThemeToggle />
+                  </div>
+                </div>
+
+                {/* Auth Buttons */}
                 <div className="flex flex-col space-y-2 border-t pt-4">
-                  <Button variant="ghost" size="sm" onClick={() => setIsOpen(false)}>
+                  <Button variant="outline" className="w-full" onClick={() => setIsOpen(false)}>
                     Đăng nhập
                   </Button>
-                  <Button size="sm" onClick={() => setIsOpen(false)}>
+                  <Button className="w-full" onClick={() => setIsOpen(false)}>
                     Đăng ký
                   </Button>
                 </div>
