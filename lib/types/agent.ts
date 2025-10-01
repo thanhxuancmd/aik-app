@@ -14,10 +14,10 @@ export interface Agent {
   description: string
   category: string
   pricing: "free" | "freemium" | "paid"
-  source_type: "open-source" | "closed-source" | "hybrid"
-  popularity_score: number
-  autonomy_level: number
-  active_users: number
+  source_type: "open_source" | "closed_source" | "api"
+  popularity: number
+  autonomy: number
+  users_count: number
   rating: number
   logo_url: string | null
   website_url: string | null
@@ -34,6 +34,7 @@ export interface AgentFilters {
   pricing: string
   sourceType: string
   sortBy: string
+  sortOrder: "asc" | "desc"
 }
 
 export interface PaginationInfo {

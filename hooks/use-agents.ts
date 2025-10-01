@@ -15,15 +15,28 @@ interface UseAgentsResult {
     totalPages: number
     hasMore: boolean
   }
+  filters: AgentFilters
+  updateFilters: (newFilters: Partial<AgentFilters>) => void
+  resetFilters: () => void
   loadMore: () => void
-  retry: () => void
+  refetch: () => void
 }
 
-export function useAgents(filters: AgentFilters): UseAgentsResult {
+const defaultFilters: AgentFilters = {
+  search: "",
+  category: "all",
+  pricing: "all",
+  sourceType: "all",
+  sortBy: "popularity",
+  sortOrder: "desc",
+}
+
+export function useAgents(): UseAgentsResult {
   const [agents, setAgents] = useState<Agent[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [page, setPage] = useState(1)
+  const [filters, setFilters] = useState<AgentFilters>(defaultFilters)
   const [pagination, setPagination] = useState({
     page: 1,
     limit: 12,
@@ -32,7 +45,7 @@ export function useAgents(filters: AgentFilters): UseAgentsResult {
     hasMore: false,
   })
 
-  const debouncedSearch = useDebounce(filters.search, 500)
+  const debouncedSearch = useDebounce(filters.search || "", 500)
 
   useEffect(() => {
     setPage(1)
@@ -88,7 +101,19 @@ export function useAgents(filters: AgentFilters): UseAgentsResult {
     }
   }
 
-  const retry = () => {
+  const updateFilters = (newFilters: Partial<AgentFilters>) => {
+    setFilters((prev) => ({ ...prev, ...newFilters }))
+    setPage(1)
+    setAgents([])
+  }
+
+  const resetFilters = () => {
+    setFilters(defaultFilters)
+    setPage(1)
+    setAgents([])
+  }
+
+  const refetch = () => {
     setPage(1)
     setAgents([])
     setError(null)
@@ -99,7 +124,10 @@ export function useAgents(filters: AgentFilters): UseAgentsResult {
     loading,
     error,
     pagination,
+    filters,
+    updateFilters,
+    resetFilters,
     loadMore,
-    retry,
+    refetch,
   }
 }
