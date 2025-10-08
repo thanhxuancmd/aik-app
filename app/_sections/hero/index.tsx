@@ -1,8 +1,7 @@
 "use client"
 
-import { Search, ArrowRight, Sparkles } from "lucide-react"
+import { ArrowRight, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import Link from "next/link"
 
 export function Hero() {
@@ -41,24 +40,6 @@ export function Hero() {
             Khám phá, mua và bán AI agents trong marketplace lớn nhất Việt Nam. Hơn 15,000 agents chất lượng cao từ cộng
             đồng developer toàn cầu.
           </p>
-        </div>
-
-        {/* Search Bar */}
-        <div className="max-w-2xl mx-auto mb-16">
-          <div className="relative group">
-            <div className="absolute -inset-1 bg-gradient-to-r from-purple-500 via-pink-500 to-blue-500 rounded-2xl blur opacity-30 group-hover:opacity-50 transition duration-500"></div>
-            <div className="relative flex items-center bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-2">
-              <Search className="w-6 h-6 text-gray-400 ml-4" />
-              <Input
-                placeholder="Tìm kiếm AI agents, chatbots, automation tools..."
-                className="flex-1 bg-transparent border-0 text-white placeholder-gray-400 text-lg px-4 focus:ring-0 focus:outline-none"
-              />
-              <Button className="bg-white text-black hover:bg-gray-100 rounded-xl px-6 py-3 font-medium">
-                Tìm kiếm
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </Button>
-            </div>
-          </div>
         </div>
 
         {/* CTA Buttons */}

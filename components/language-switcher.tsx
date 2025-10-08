@@ -26,9 +26,14 @@ export function LanguageSwitcher() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="h-8 px-2">
-          <span className="mr-1">{currentLang?.flag}</span>
-          <ChevronDown className="h-3 w-3" />
+        <Button 
+          variant="ghost" 
+          size="sm" 
+          className="h-8 px-3 font-medium"
+          aria-label={`Ngôn ngữ hiện tại: ${currentLang?.name}`}
+        >
+          <span className="text-sm">{currentLang?.code.toUpperCase()}</span>
+          <ChevronDown className="ml-1 h-3 w-3" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-40">
@@ -37,10 +42,11 @@ export function LanguageSwitcher() {
             key={language.code}
             onClick={() => setCurrentLanguage(language.code)}
             className="flex items-center justify-between"
+            aria-label={`Chuyển sang ${language.name}`}
           >
-            <div className="flex items-center">
-              <span className="mr-2">{language.flag}</span>
-              <span className="text-sm">{language.name}</span>
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-medium">{language.code.toUpperCase()}</span>
+              <span className="text-sm text-muted-foreground">{language.name}</span>
             </div>
             {currentLanguage === language.code && <Check className="h-3 w-3" />}
           </DropdownMenuItem>

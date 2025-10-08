@@ -117,6 +117,12 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <a 
+        href="#main-content" 
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-background focus:px-4 focus:py-2 focus:rounded-md"
+      >
+        Bỏ qua tới nội dung chính
+      </a>
       <div className="container flex h-16 items-center">
         {/* Logo */}
         <Link href="/" className="flex items-center space-x-2">
@@ -125,7 +131,7 @@ export function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <NavigationMenu className="mx-6 hidden lg:flex">
+        <NavigationMenu className="mx-10 hidden lg:flex">
           <NavigationMenuList>
             {/* Duyệt Agents */}
             <NavigationMenuItem>
@@ -137,7 +143,7 @@ export function Header() {
                 )}
               >
                 Duyệt Agents
-                <ChevronDown className="relative top-[1px] ml-1 h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180" />
+                <ChevronDown className="ml-1 h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180" />
               </NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
@@ -160,7 +166,7 @@ export function Header() {
                 )}
               >
                 Hệ sinh thái
-                <ChevronDown className="relative top-[1px] ml-1 h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180" />
+                <ChevronDown className="ml-1 h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180" />
               </NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
@@ -211,24 +217,24 @@ export function Header() {
             <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" aria-hidden="true" />
             <Input
               placeholder="Tìm kiếm AI agents..."
-              className="pl-8 transition-all focus-visible:ring-2 focus-visible:ring-primary/20"
+              className="bg-muted/50 border-input pl-8 transition-all focus-visible:ring-2 focus-visible:ring-primary/20"
               aria-label="Tìm kiếm AI agents"
             />
           </div>
         </div>
 
         {/* Right side actions */}
-        <div className="flex flex-1 items-center justify-end space-x-2 lg:flex-none">
-          <div className="hidden items-center space-x-2 lg:flex">
+        <div className="flex flex-1 items-center justify-end space-x-4 lg:flex-none">
+          <div className="hidden items-center space-x-3 lg:flex">
             <LanguageSwitcher />
             <ThemeToggle />
           </div>
 
-          <div className="hidden items-center space-x-2 md:flex">
-            <Button variant="ghost" size="sm" className="transition-colors">
+          <div className="hidden items-center space-x-3 md:flex">
+            <Button variant="outline" size="sm" className="transition-colors">
               Đăng nhập
             </Button>
-            <Button size="sm" className="transition-colors">
+            <Button size="sm" className="bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 transition-all">
               Đăng ký
             </Button>
           </div>
@@ -253,7 +259,7 @@ export function Header() {
                     <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" aria-hidden="true" />
                     <Input
                       placeholder="Tìm kiếm AI agents..."
-                      className="pl-9 transition-all focus-visible:ring-2 focus-visible:ring-primary/20"
+                      className="bg-muted/50 border-input pl-9 transition-all focus-visible:ring-2 focus-visible:ring-primary/20"
                       aria-label="Tìm kiếm AI agents"
                     />
                   </div>
@@ -329,7 +335,7 @@ export function Header() {
                   <Button variant="outline" className="w-full" onClick={() => setIsOpen(false)}>
                     Đăng nhập
                   </Button>
-                  <Button className="w-full" onClick={() => setIsOpen(false)}>
+                  <Button className="w-full bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 transition-all" onClick={() => setIsOpen(false)}>
                     Đăng ký
                   </Button>
                 </div>
