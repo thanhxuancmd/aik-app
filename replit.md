@@ -10,12 +10,19 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes (October 2025)
 
+### Header Critical UI/UX Improvements (Latest)
+- **Simplified Navigation**: Merged "Duyệt Agents" and "Hệ sinh thái" into single "Khám phá" dropdown for clearer information hierarchy
+- **Button Styling System**: Established clear primary/secondary/tertiary hierarchy - Đăng ký (gradient primary), Đăng nhập (outline secondary), nav links (tertiary ghost)
+- **Responsive Optimization**: Reduced search bar width, improved spacing, header now has better breathing room
+- **Visual Consistency**: Simple navigation links (Bảng giá, Doanh nghiệp) now have clean styling without complex effects
+
 ### Header Responsive Design Improvements
 - **Mobile UX**: Added search box to mobile menu for better mobile user experience
 - **Responsive Layout**: Desktop search and language/theme controls now hidden on small screens (visible from lg breakpoint)
 - **Mobile Menu**: Reorganized with search at top, settings section for language/theme controls, improved spacing and typography
-- **Accessibility**: Added ARIA labels to search inputs, role="search" to search containers, aria-hidden to decorative icons
+- **Accessibility**: Added ARIA labels to search inputs, role="search" to search containers, aria-hidden to decorative icons, skip link for keyboard navigation
 - **Touch Targets**: Mobile menu button uses proper icon size, all links have adequate tap targets (44x44px minimum)
+- **Language Switcher**: Changed from flag emojis to text codes (VI/EN) for better accessibility
 
 ### BaseHub Integration Files
 - Created `lib/basehub/fragments.ts` defining TypeScript interfaces for BaseHub content types (AuthorFragment, AvatarFragment)
