@@ -20,61 +20,71 @@ import { ThemeToggle } from "./theme-switcher"
 import { AIKLogo } from "./aik-logo"
 import { cn } from "@/lib/utils"
 
-const ecosystemItems = [
-  {
-    title: "Hệ sinh thái",
-    href: "/ecosystem",
-    description: "Khám phá toàn bộ hệ sinh thái AI agents của AIK",
-  },
-  {
-    title: "Cộng đồng",
-    href: "/community",
-    description: "Tham gia cộng đồng developer và người dùng AIK",
-  },
-  {
-    title: "Blog & Tin tức",
-    href: "/blog",
-    description: "Cập nhật tin tức mới nhất về AI và công nghệ",
-  },
-  {
-    title: "Sự kiện",
-    href: "/events",
-    description: "Tham gia các sự kiện, workshop và webinar",
-  },
-]
-
-const browseItems = [
+const exploreItems = [
   {
     title: "Duyệt tất cả",
     href: "/agents",
     description: "Xem toàn bộ AI agents có sẵn",
+    section: "agents",
   },
   {
     title: "Customer Service",
     href: "/agents?category=chatbot",
     description: "AI agents hỗ trợ chăm sóc khách hàng",
+    section: "agents",
   },
   {
     title: "Analytics",
     href: "/agents?category=analytics",
     description: "AI agents phân tích dữ liệu và báo cáo",
+    section: "agents",
   },
   {
     title: "Content",
     href: "/agents?category=content",
     description: "AI agents tạo và quản lý nội dung",
+    section: "agents",
   },
   {
     title: "Automation",
     href: "/agents?category=automation",
     description: "AI agents tự động hóa quy trình",
+    section: "agents",
   },
   {
     title: "Latest",
     href: "/agents?sort=newest",
     description: "AI agents mới nhất được thêm vào",
+    section: "agents",
+  },
+  {
+    title: "Hệ sinh thái",
+    href: "/ecosystem",
+    description: "Khám phá toàn bộ hệ sinh thái AI agents của AIK",
+    section: "ecosystem",
+  },
+  {
+    title: "Cộng đồng",
+    href: "/community",
+    description: "Tham gia cộng đồng developer và người dùng AIK",
+    section: "ecosystem",
+  },
+  {
+    title: "Blog & Tin tức",
+    href: "/blog",
+    description: "Cập nhật tin tức mới nhất về AI và công nghệ",
+    section: "ecosystem",
+  },
+  {
+    title: "Sự kiện",
+    href: "/events",
+    description: "Tham gia các sự kiện, workshop và webinar",
+    section: "ecosystem",
   },
 ]
+
+const agentItems = exploreItems.filter((item) => item.section === "agents")
+const ecosystemItems = exploreItems.filter((item) => item.section === "ecosystem")
 
 function isActivePath(pathname: string, href: string) {
   if (href === "/agents") {
@@ -110,10 +120,12 @@ export function Header() {
   const pathname = usePathname()
   const [isOpen, setIsOpen] = React.useState(false)
 
-  const isAgentsActive = pathname === "/agents" || pathname.startsWith("/agents?")
-  const isEcosystemActive = ["/ecosystem", "/community", "/blog", "/events"].some(
-    (path) => pathname === path || pathname.startsWith(path + "/"),
-  )
+  const isExploreActive = 
+    pathname === "/agents" || 
+    pathname.startsWith("/agents?") ||
+    ["/ecosystem", "/community", "/blog", "/events"].some(
+      (path) => pathname === path || pathname.startsWith(path + "/")
+    )
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -133,60 +145,57 @@ export function Header() {
         {/* Desktop Navigation */}
         <NavigationMenu className="mx-10 hidden lg:flex">
           <NavigationMenuList>
-            {/* Duyệt Agents */}
+            {/* Khám phá - Merged dropdown */}
             <NavigationMenuItem>
               <NavigationMenuTrigger
                 className={cn(
                   "group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50",
                   "relative after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-0 after:-translate-x-1/2 after:rounded-full after:bg-primary after:transition-all after:duration-300 hover:after:w-3/4 data-[state=open]:after:w-3/4",
-                  isAgentsActive && "after:w-3/4",
+                  isExploreActive && "after:w-3/4",
                 )}
               >
-                Duyệt Agents
+                Khám phá
                 <ChevronDown className="ml-1 h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180" />
               </NavigationMenuTrigger>
               <NavigationMenuContent>
-                <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
-                  {browseItems.map((item) => (
-                    <ListItem key={item.title} title={item.title} href={item.href}>
-                      {item.description}
-                    </ListItem>
-                  ))}
-                </ul>
+                <div className="w-[400px] p-4 md:w-[500px] lg:w-[600px]">
+                  {/* AI Agents Section */}
+                  <div className="mb-4">
+                    <h4 className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      AI Agents
+                    </h4>
+                    <ul className="grid gap-3 md:grid-cols-2">
+                      {agentItems.map((item) => (
+                        <ListItem key={item.title} title={item.title} href={item.href}>
+                          {item.description}
+                        </ListItem>
+                      ))}
+                    </ul>
+                  </div>
+                  {/* Ecosystem Section */}
+                  <div className="border-t pt-4">
+                    <h4 className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      Hệ sinh thái
+                    </h4>
+                    <ul className="grid gap-3 md:grid-cols-2">
+                      {ecosystemItems.map((item) => (
+                        <ListItem key={item.title} title={item.title} href={item.href}>
+                          {item.description}
+                        </ListItem>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </NavigationMenuContent>
             </NavigationMenuItem>
 
-            {/* Hệ sinh thái */}
-            <NavigationMenuItem>
-              <NavigationMenuTrigger
-                className={cn(
-                  "group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50",
-                  "relative after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-0 after:-translate-x-1/2 after:rounded-full after:bg-primary after:transition-all after:duration-300 hover:after:w-3/4 data-[state=open]:after:w-3/4",
-                  isEcosystemActive && "after:w-3/4",
-                )}
-              >
-                Hệ sinh thái
-                <ChevronDown className="ml-1 h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180" />
-              </NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
-                  {ecosystemItems.map((item) => (
-                    <ListItem key={item.title} title={item.title} href={item.href}>
-                      {item.description}
-                    </ListItem>
-                  ))}
-                </ul>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-
-            {/* Bảng giá */}
+            {/* Bảng giá - Simplified tertiary link */}
             <NavigationMenuItem>
               <Link href="/pricing" legacyBehavior passHref>
                 <NavigationMenuLink
                   className={cn(
-                    "group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50",
-                    "relative after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-0 after:-translate-x-1/2 after:rounded-full after:bg-primary after:transition-all after:duration-300 hover:after:w-3/4",
-                    isActivePath(pathname, "/pricing") && "after:w-3/4",
+                    "inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:text-primary focus:text-primary focus:outline-none disabled:pointer-events-none disabled:opacity-50",
+                    isActivePath(pathname, "/pricing") && "text-primary",
                   )}
                 >
                   Bảng giá
@@ -194,14 +203,13 @@ export function Header() {
               </Link>
             </NavigationMenuItem>
 
-            {/* Doanh nghiệp */}
+            {/* Doanh nghiệp - Simplified tertiary link */}
             <NavigationMenuItem>
               <Link href="/enterprise" legacyBehavior passHref>
                 <NavigationMenuLink
                   className={cn(
-                    "group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50",
-                    "relative after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-0 after:-translate-x-1/2 after:rounded-full after:bg-primary after:transition-all after:duration-300 hover:after:w-3/4",
-                    isActivePath(pathname, "/enterprise") && "after:w-3/4",
+                    "inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:text-primary focus:text-primary focus:outline-none disabled:pointer-events-none disabled:opacity-50",
+                    isActivePath(pathname, "/enterprise") && "text-primary",
                   )}
                 >
                   Doanh nghiệp
@@ -213,7 +221,7 @@ export function Header() {
 
         {/* Search - Hidden on mobile, visible from lg */}
         <div className="hidden flex-1 justify-center px-4 lg:flex">
-          <div className="relative w-full max-w-sm" role="search">
+          <div className="relative w-full max-w-xs" role="search">
             <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" aria-hidden="true" />
             <Input
               placeholder="Tìm kiếm AI agents..."
@@ -265,11 +273,14 @@ export function Header() {
                   </div>
                 </div>
 
-                {/* Browse Agents Section */}
+                {/* Khám phá Section - Merged */}
                 <div className="space-y-3 border-t pt-4">
-                  <h4 className="px-2 text-sm font-semibold text-muted-foreground">Duyệt Agents</h4>
+                  <h4 className="px-2 text-sm font-semibold text-muted-foreground">Khám phá</h4>
+                  
+                  {/* AI Agents Subsection */}
                   <div className="space-y-1">
-                    {browseItems.map((item) => (
+                    <p className="px-3 text-xs font-medium uppercase tracking-wider text-muted-foreground/70">AI Agents</p>
+                    {agentItems.map((item) => (
                       <Link
                         key={item.title}
                         href={item.href}
@@ -280,12 +291,10 @@ export function Header() {
                       </Link>
                     ))}
                   </div>
-                </div>
 
-                {/* Ecosystem Section */}
-                <div className="space-y-3 border-t pt-4">
-                  <h4 className="px-2 text-sm font-semibold text-muted-foreground">Hệ sinh thái</h4>
-                  <div className="space-y-1">
+                  {/* Ecosystem Subsection */}
+                  <div className="space-y-1 border-t pt-3">
+                    <p className="px-3 text-xs font-medium uppercase tracking-wider text-muted-foreground/70">Hệ sinh thái</p>
                     {ecosystemItems.map((item) => (
                       <Link
                         key={item.title}
