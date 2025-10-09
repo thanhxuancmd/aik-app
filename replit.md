@@ -10,7 +10,26 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes (October 2025)
 
-### Header Critical UI/UX Improvements (Latest)
+### Manus AI Integration (Latest - October 9, 2025)
+- **New /agent Page**: Created dedicated page for Manus AI task management
+- **API Integration**: Full integration with Manus AI API (https://api.manus.ai)
+  - Create AI tasks with custom prompts
+  - Mode selection: Speed (fast execution) or Quality (high-quality results)
+  - Real-time task creation and management
+- **Implementation Files**:
+  - `lib/manus.ts` - Manus API helper with comprehensive error handling
+  - `app/api/manus/create-task/route.ts` - Next.js API route for task creation
+  - `app/agent/page.tsx` - UI page with form, task history, and state management
+- **Features**:
+  - Response validation (task_id, task_title, task_url required)
+  - Error normalization for consistent client-side handling
+  - Race condition prevention with functional state updates
+  - Conditional URL rendering to prevent broken links
+  - Toast notifications for success/error feedback
+  - Task history with delete functionality
+- **Security**: API key managed via environment variable `MANUS_API_KEY`
+
+### Header Critical UI/UX Improvements
 - **Simplified Navigation**: Merged "Duyệt Agents" and "Hệ sinh thái" into single "Khám phá" dropdown for clearer information hierarchy
 - **Button Styling System**: Established clear primary/secondary/tertiary hierarchy - Đăng ký (gradient primary), Đăng nhập (outline secondary), nav links (tertiary ghost)
 - **Responsive Optimization**: Reduced search bar width, improved spacing, header now has better breathing room
