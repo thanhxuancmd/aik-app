@@ -24,7 +24,7 @@ export async function createManusTask(
     const response = await fetch('https://api.manus.ai/v1/tasks', {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${apiKey}`,
+        'API_KEY': apiKey,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
