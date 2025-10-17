@@ -2,7 +2,7 @@
 
 ## Overview
 
-AIK Marketplace is a marketing website and AI agent marketplace platform built with Next.js. The platform enables users to discover, browse, and interact with AI agents across various categories. It features a modern, responsive design with dark/light mode support, search functionality, and content management through BaseHub CMS.
+AIK Marketplace is a marketing website and AI agent marketplace platform built with Next.js. The platform features a modern, responsive design with dark/light mode support and Manus AI integration for task management.
 
 ## User Preferences
 
@@ -10,7 +10,31 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes (October 2025)
 
-### Manus AI Integration (Latest - October 9, 2025)
+### BaseHub CMS Removal (Latest - October 17, 2025)
+- **Complete BaseHub Removal**: Removed all BaseHub CMS dependencies and integration
+- **Removed Components**: 
+  - Blog and Changelog pages (were BaseHub-dependent)
+  - All _sections components (were BaseHub-dependent)
+  - Rich text and code snippet components
+  - Search, avatar, and dark-light-image components
+  - BaseHub theme provider and context
+- **Simplified Homepage**: Created new static homepage with gradient hero section
+- **Package Cleanup**: Uninstalled `basehub` package (removed 152 packages)
+- **Files Deleted**:
+  - `app/blog/*` - Blog pages and routes
+  - `app/changelog/*` - Changelog pages and routes
+  - `app/_sections/*` - All section components
+  - `lib/basehub/*` - BaseHub fragments and utilities
+  - `context/basehub-theme-provider.tsx`
+  - `common/search/*`, `common/avatar.tsx`, `common/avatars-group.tsx`, `common/dark-light-image.tsx`
+  - `components/rich-text/*`, `components/code-snippet/*`, `components/page-view/*`
+- **Updated Files**:
+  - `app/page.tsx` - New static hero section without BaseHub
+  - `app/providers.tsx` - Removed BaseHub theme provider
+  - `common/button.tsx` - Removed BaseHub Icon component
+- **Current State**: App now runs without CMS, focusing on core Manus AI agent functionality
+
+### Manus AI Integration (October 9, 2025)
 - **New /agent Page**: Created dedicated page for Manus AI task management
 - **API Integration**: Full integration with Manus AI API (https://api.manus.ai)
   - Create AI tasks with custom prompts
@@ -43,10 +67,6 @@ Preferred communication style: Simple, everyday language.
 - **Touch Targets**: Mobile menu button uses proper icon size, all links have adequate tap targets (44x44px minimum)
 - **Language Switcher**: Changed from flag emojis to text codes (VI/EN) for better accessibility
 
-### BaseHub Integration Files
-- Created `lib/basehub/fragments.ts` defining TypeScript interfaces for BaseHub content types (AuthorFragment, AvatarFragment)
-- Created `lib/basehub/utils.ts` with helper functions for processing BaseHub content paths (getArticleSlugFromSlugPath)
-
 ## System Architecture
 
 ### Frontend Architecture
@@ -63,52 +83,40 @@ Preferred communication style: Simple, everyday language.
 - Custom font system using Geist and Geist Mono fonts
 
 **State Management & Data Fetching**
-- Custom React hooks for data fetching (`useAgents`, `useCategories`)
-- Context API for theme management (BaseHubThemeProvider, SearchHitsProvider)
-- Debounced search with client-side filtering and pagination
+- React hooks for state management
+- Client-side state for Manus AI task history
+- Form state management with controlled components
 
 **Theming System**
 - next-themes for dark/light mode switching
-- Custom BaseHub theme provider with dynamic color generation
 - CSS custom properties with semantic color mapping
-- Support for accent colors and grayscale variations with opacity levels
+- Tailwind CSS for styling with dark mode support
 
 ### Backend Architecture
 
-**Content Management**
-- **BaseHub CMS** as the headless CMS for all content
-- GraphQL-based data fetching with typed fragments
-- Content types: pages, blog posts, changelog entries, AI agents
-- Search functionality powered by BaseHub search API
+**API Integration**
+- **Manus AI API** integration for task creation and management
+- Next.js API routes for server-side operations
+- Environment-based API key management
 
 **Data Layer**
-- Fragment-based GraphQL queries for type safety
-- Server-side data fetching in RSC components
-- Static site generation with 30-minute revalidation
-- Sitemap generation from BaseHub content
-
-**Analytics & Tracking**
-- Vercel Analytics integration
-- Custom event tracking through BaseHub events API
-- Page view tracking components
+- Server-side API calls in Next.js route handlers
+- Client-side state management for task history
+- Static site generation for marketing pages
 
 ### External Dependencies
 
 **Third-Party Services**
-- **BaseHub** - Headless CMS and content management (Required: `BASEHUB_TOKEN` environment variable)
+- **Manus AI** - AI task management API (Required: `MANUS_API_KEY` environment variable)
 - **Vercel Analytics** - Web analytics and performance monitoring
-- **Neon Database** - PostgreSQL database (package included but not actively used in visible code)
 
 **Key NPM Packages**
-- **basehub** - CMS SDK for content fetching, search, rich text rendering, and code blocks
 - **next-themes** - Theme switching utility
-- **@radix-ui** - Accessible UI component primitives (accordion, dialog, dropdown, navigation, etc.)
+- **@radix-ui** - Accessible UI component primitives (accordion, dialog, dropdown, navigation, select, etc.)
 - **react-hook-form** & **@hookform/resolvers** - Form handling and validation
-- **cmdk** - Command menu/search interface
-- **culori** - Color manipulation for theme generation
-- **embla-carousel** - Carousel/slider functionality
 - **lucide-react** - Icon library
-- **date-fns** - Date formatting utilities
+- **sonner** - Toast notifications
+- **zod** - Schema validation
 
 **Development Configuration**
 - TypeScript with strict mode enabled
