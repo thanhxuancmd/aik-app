@@ -12,7 +12,7 @@ NEXT_TELEMETRY_DISABLED = "1"
 [deployment]
 build = ["npm", "run", "build"]
 run = ["npm", "run", "start"]
-deploymentTarget = "cloudrun"
+deploymentTarget = "autoscale"
 
 [[ports]]
 localPort = 3000
@@ -23,16 +23,8 @@ localPort = 5000
 externalPort = 80
 
 [[ports]]
-localPort = 34629
-externalPort = 3002
-
-[[ports]]
 localPort = 35831
 externalPort = 3000
-
-[[ports]]
-localPort = 43613
-externalPort = 3003
 
 [[ports]]
 localPort = 46777
@@ -57,10 +49,10 @@ args = "Next.js App"
 name = "Next.js App"
 author = "agent"
 
+[workflows.workflow.metadata]
+outputType = "webview"
+
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "npm run dev"
 waitForPort = 5000
-
-[workflows.workflow.metadata]
-outputType = "webview"
